@@ -25,7 +25,7 @@
     allowCredentials="true" />
     
   <openidConnectClient id="RS" inboundPropagation="required"
-        clientId="mp-ui"
+        clientId="mpc"
         clientSecret="abc"
         validationEndpointUrl="https://localhost:9445/oidc/endpoint/SampleProvider/introspect">
         <authFilter>
@@ -34,23 +34,20 @@
   </openidConnectClient>
 
   <basicRegistry id="basic" realm="BasicRealm">
-    <user name="clientuser" password="clientpassword" />
   </basicRegistry>
 
-  <webAppSecurity allowFailOverToBasicAuth="true" />
+  <webAppSecurity allowFailOverToBasicAuth="false" />
 
-  <keyStore password="testpass" />
+  <keyStore password="keypass" />
   
   <webApplication id="openapi-ui-test-app-31" location="openapi-ui-test-app-31.war" name="openapi-ui-test-app-31">
-        <!--    <application-bnd>-->
-        <!--      <security-role name="restricted">-->
-        <!--        <user name="testuser"/>-->
-        <!--      </security-role>-->
-        <!--    </application-bnd>-->
+            <application-bnd>
+              <security-role name="restricted">
+                  <special-subject type="ALL_AUTHENTICATED_USERS"/>
+              </security-role>
+            </application-bnd>
   </webApplication>
   
-  <logging traceSpecification="OpenIdConnect=EVENT:OAUTH20=EVENT"/>
-
-    <!-- <logging traceSpecification="com.ibm.ws.microprofile.openapi.*=all:io.openliberty.microprofile.openapi20.*=all"/> -->
+<!--  <logging traceSpecification="OpenIdConnect=EVENT:OAUTH20=EVENT"/>-->
 
 </server>

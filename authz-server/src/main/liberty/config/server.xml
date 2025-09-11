@@ -31,34 +31,22 @@
     signatureAlgorithm="RS256" keyStoreRef="defaultKeyStore"
     jwkEnabled="false"
     scopesSupported="test,test2,test3">
-</openidConnectProvider>
+  </openidConnectProvider>
   
   <oauthProvider id="SampleOAuthProvider">
     <autoAuthorizeClient>client01</autoAuthorizeClient>
     <localStore>
-      <client name="mp-ui" secret="abc"
-        displayname="MicroProfile OpenAPI UI"
+      <client name="mpc" secret="abc"
+        displayname="MPC client"
         redirect="https://localhost:9444/openapi/ui/oauth2-redirect.html"
         enabled="true"
         scope="test test2 test3"
         introspectTokens="true" />
-      <client name="dev" secret="abc"
-        displayname="Development client"
-        redirect="http://localhost:8081/oauth2-redirect.html"
-        enabled="true" />
-      <client name="authz-client" secret="abc"
-        displayname="Client-only server"
-        redirect="https://localhost:9445/oauth2-redirect.html"
-        enabled="true" />
     </localStore>
   </oauthProvider>
   
-  <administrator-role user="testuser"/>
+  <keyStore password="keypass" />
 
-  <keyStore password="testpass" />
-
-    <!-- <logging traceSpecification="com.ibm.ws.microprofile.openapi.*=all:io.openliberty.microprofile.openapi20.*=all"/> -->
-    <logging traceSpecification="OpenIdConnect=EVENT:OAUTH20=EVENT"/>
-
+<!--  <logging traceSpecification="OpenIdConnect=EVENT:OAUTH20=EVENT"/>-->
 
 </server>

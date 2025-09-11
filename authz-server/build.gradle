@@ -12,7 +12,7 @@ dependencies {
 liberty {
     installDir = project.findProperty('ui.test.liberty.installDir')
     server {
-        name = "openapi-authz-server"
+        name = "test-authz-server"
     }
 }
 

@@ -26,7 +26,7 @@ checkstyle {
 liberty {
     installDir = installDirProp
     server {
-        name = "openapiTestServer31"
+        name = "test-authz-client"
     }
 }
 
