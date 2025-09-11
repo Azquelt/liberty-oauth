@@ -1,0 +1,38 @@
+plugins {
+    id 'war'
+    id "io.openliberty.tools.gradle.Liberty" version "3.9.3"
+    id 'checkstyle'
+}
+
+repositories {
+    mavenCentral()
+}
+
+String installDirProp = project.findProperty('ui.test.liberty.installDir');
+
+dependencies {
+    compileOnly platform('org.eclipse.microprofile:microprofile:7.0')
+    compileOnly 'jakarta.platform:jakarta.jakartaee-api:10.0.0'
+    compileOnly 'org.eclipse.microprofile.openapi:microprofile-openapi-api'
+    compileOnly fileTree(installDirProp + "/dev/api/ibm") {
+      include '*.jar'
+    }
+}
+
+checkstyle {
+    toolVersion '9.2.1'
+}
+
+liberty {
+    installDir = installDirProp
+    server {
+        name = "openapiTestServer31"
+    }
+}
+
+// Usually testing a pre-release server, so don't check for features to install
+tasks.named("installFeature") {
+    enabled = false
+}
+
+archivesBaseName = 'openapi-ui-test-app-31'

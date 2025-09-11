@@ -1,0 +1,64 @@
+<server description="Sample Liberty server">
+
+  <featureManager>
+    <feature>openidConnectServer-1.0</feature>
+  </featureManager>
+
+  <variable name="default.http.port" defaultValue="9082" />
+  <variable name="default.https.port" defaultValue="9445" />
+
+  <httpEndpoint httpPort="${default.http.port}"
+    httpsPort="${default.https.port}" id="defaultHttpEndpoint" host="*" />
+
+
+  <cors domain="/" allowedOrigins="*"
+    allowedMethods="GET,POST,PUT,DELETE,OPTIONS"
+    allowedHeaders="*"
+    allowCredentials="true" />
+
+  <basicRegistry id="basic" realm="BasicRealm">
+    <user name="testuser" password="testpassword" />
+  </basicRegistry>
+
+  <oauth-roles>
+    <authenticated>
+      <user name="testuser"/>
+    </authenticated>
+  </oauth-roles>
+  
+  <openidConnectProvider id="SampleProvider"
+    oauthProviderRef="SampleOAuthProvider"
+    signatureAlgorithm="RS256" keyStoreRef="defaultKeyStore"
+    jwkEnabled="false"
+    scopesSupported="test,test2,test3">
+</openidConnectProvider>
+  
+  <oauthProvider id="SampleOAuthProvider">
+    <autoAuthorizeClient>client01</autoAuthorizeClient>
+    <localStore>
+      <client name="mp-ui" secret="abc"
+        displayname="MicroProfile OpenAPI UI"
+        redirect="https://localhost:9444/openapi/ui/oauth2-redirect.html"
+        enabled="true"
+        scope="test test2 test3"
+        introspectTokens="true" />
+      <client name="dev" secret="abc"
+        displayname="Development client"
+        redirect="http://localhost:8081/oauth2-redirect.html"
+        enabled="true" />
+      <client name="authz-client" secret="abc"
+        displayname="Client-only server"
+        redirect="https://localhost:9445/oauth2-redirect.html"
+        enabled="true" />
+    </localStore>
+  </oauthProvider>
+  
+  <administrator-role user="testuser"/>
+
+  <keyStore password="testpass" />
+
+    <!-- <logging traceSpecification="com.ibm.ws.microprofile.openapi.*=all:io.openliberty.microprofile.openapi20.*=all"/> -->
+    <logging traceSpecification="OpenIdConnect=EVENT:OAUTH20=EVENT"/>
+
+
+</server>

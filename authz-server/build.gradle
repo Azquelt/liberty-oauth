@@ -1,0 +1,22 @@
+plugins {
+    id "io.openliberty.tools.gradle.Liberty" version "3.9.3"
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+}
+
+liberty {
+    installDir = project.findProperty('ui.test.liberty.installDir')
+    server {
+        name = "openapi-authz-server"
+    }
+}
+
+// Usually testing a pre-release server, so don't check for features to install
+tasks.named("installFeature") {
+    enabled = false
+}
